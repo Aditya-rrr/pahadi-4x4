@@ -25,12 +25,32 @@ html,body{background:#000}
 #st #hb{right:100px;bottom:96px;width:74px;height:56px;background:#d68910bb;font-size:11px}#st #l{left:14px;bottom:14px;width:74px;height:74px}#st #r{left:100px;bottom:14px;width:74px;height:74px}
 #mm{position:absolute;right:8px;top:76px;width:96px;height:96px;border-radius:50%;border:2px solid #fff9;background:#000;pointer-events:none}
 #msg h2{margin:0 0 6px}#go{margin-top:10px}
+#sp{position:fixed;inset:0;z-index:99;background:radial-gradient(circle,#2a0c00,#000 60%);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:spOut .6s 4s forwards}
+#sp .w{text-align:center;white-space:nowrap;animation:spShake .35s .7s}
+#sp svg{width:38vmin;display:block;margin:0 auto;filter:drop-shadow(0 0 3vmin #ff4d00);animation:spSlam .55s .2s cubic-bezier(.6,0,.3,1.4) both}
+#sp .m{color:#ffd9a0;font:700 4vmin system-ui;letter-spacing:.6em;margin-top:2vmin;animation:spIn .6s 1.5s both}
+#sp .n{filter:drop-shadow(0 0 2vmin #ff3d00);animation:spSlam .45s .95s cubic-bezier(.6,0,.3,1.4) both}
+#sp .n b{display:block;padding:0 .15em;font:italic 900 15vmin Impact,sans-serif-condensed,system-ui;letter-spacing:.1em;background:linear-gradient(#fff 45%,#ffc02e 55%,#ff3d00);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sp i,#sp u{position:absolute;pointer-events:none}
+#sp i{inset:0;background:#fff;opacity:0;animation:spFlash .5s .7s}
+#sp u{top:-20%;bottom:-20%;left:0;width:9vmin;background:linear-gradient(90deg,#0000,#fff8,#0000);transform:translateX(-20vmax) skewX(-20deg);animation:spSweep .8s 2s}
+#sp s{position:absolute;inset:0 0 -100% 0;background:radial-gradient(2px 2px at 20% 30%,#ffb000,#0000),radial-gradient(3px 3px at 70% 55%,#ff5a00,#0000),radial-gradient(2px 2px at 45% 75%,#ffd060,#0000),radial-gradient(3px 3px at 85% 20%,#ff7a00,#0000),radial-gradient(2px 2px at 10% 80%,#ff9000,#0000);background-size:33% 25%;animation:spUp 4.6s linear both}
+@media (orientation:portrait){#sp .w{rotate:90deg}}
+@keyframes spSlam{from{opacity:0;transform:scale(4)}}
+@keyframes spIn{from{opacity:0;transform:translateY(3vmin)}}
+@keyframes spShake{20%{transform:translate(-2vmin,1vmin)}40%{transform:translate(2vmin,-1vmin)}60%{transform:translate(-1vmin,-1vmin)}80%{transform:translate(1vmin,1vmin)}}
+@keyframes spFlash{20%{opacity:.75}}
+@keyframes spSweep{to{transform:translateX(120vmax) skewX(-20deg)}}
+@keyframes spUp{to{transform:translateY(-50%)}}
+@keyframes spOut{to{opacity:0;visibility:hidden}}
 </style>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 </head><body>
+<div id="sp"><s></s><div class="w"><svg viewBox="0 0 200 180"><defs><linearGradient id="spf" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#ffe27a"/><stop offset=".5" stop-color="#ff7a00"/><stop offset="1" stop-color="#d51a00"/></linearGradient></defs><path d="M100 8L192 168H8Z" fill="#120500" stroke="url(#spf)" stroke-width="9"/><path d="M100 42L154 150H126L100 98L74 150H46Z" fill="url(#spf)"/><path d="M82 124H118L124 136H76Z" fill="url(#spf)"/><path d="M100 42L116 74L107 69L100 79L93 69L84 74Z" fill="#fff"/></svg><div class="m">MADE BY</div><div class="n"><b>ADITYA</b></div></div><u></u><i></i></div>
+
 <div id="st">
-<div id="hud"></div>
-<div id="bar"><button class="t" id="ctl">Control: Button</button><button class="t" id="rn">🌧 Baarish: Off</button><button class="t" id="rs">Seedha karo</button><button class="t" id="snd">Awaz: On</button><button class="t" id="hn">📢 Horn</button><button class="t" id="car">Gaadi: Open</button><button class="t" id="wk">🚶 Utro</button><button class="t" id="sr">🏬 Showroom</button><button class="t" id="wash">🚿 Dhona (C)</button><button class="t" id="gfx">✨ Full</button><button class="t" id="fc" hidden>🙂 Chehra</button><button class="t" id="clr">🎨 Rang</button></div>
+<div id="hud"></div><div id="net" style="position:absolute;left:8px;top:112px;color:#fff;font:700 12px system-ui;white-space:pre;text-shadow:0 1px 3px #000;pointer-events:none"></div>
+<div id="bar"><button class="t" id="ctl">Control: Button</button><button class="t" id="rn">🌧 Baarish: Off</button><button class="t" id="rs">Seedha karo</button><button class="t" id="snd">Awaz: On</button><button class="t" id="hn">📢 Horn</button><button class="t" id="car">Gaadi: Open</button><button class="t" id="wk">🚶 Utro</button><button class="t" id="sr">🏬 Showroom</button><button class="t" id="wash">🚿 Dhona (C)</button><button class="t" id="gfx">✨ Full</button><button class="t" id="fc" hidden>🙂 Chehra</button><button class="t" id="mp">👥 Online</button><button class="t" id="clr">🎨 Rang</button></div>
 <svg id="wh" viewBox="-60 -60 120 120" aria-label="Steering"><g id="whr"><circle r="50" fill="none" stroke="#151515" stroke-width="15"/><circle r="50" fill="none" stroke="#666" stroke-width="2"/><path d="M-45 0 L-14 -4 L14 -4 L45 0 L14 10 L7 46 L-7 46 L-14 10 Z" fill="#2a2a2a" stroke="#777"/><circle r="14" fill="#111" stroke="#999" stroke-width="2"/><path d="M-6 -57 h12 v13 h-12z" fill="#ff7a1a"/></g></svg>
 <canvas id="mm" width="96" height="96"></canvas><button class="p" id="l">◀</button><button class="p" id="r">▶</button><button class="p" id="g">GAS</button><button class="p" id="b">BRAKE</button><button class="p" id="hb">✋ HAND<br>BRAKE</button>
 <div id="msg"><div><h2 id="mt">Pahadi 4x4</h2><div style="color:#ffb066;font:800 20px system-ui;margin:0 0 10px">Made by Aditya</div><div id="md">Load ho raha hai…</div><p style="font-size:11px;opacity:.75;margin:8px 0 0">Thar 3D model: <a style="color:#ffb066" href="https://sketchfab.com/3d-models/mahindra-thar-roxx-f85210fe98774b7fab1199d8ee151ead">Mahindra - Thar Roxx</a> by Ansari Studios, <a style="color:#ffb066" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> (size aur material badle gaye)</p><button id="go" hidden>Shuru karo</button></div></div>
@@ -813,13 +833,46 @@ sun.intensity=3.1-1.9*k;skyM.uniforms.ex.value=1-.3*k;scene.fog.density=(tez?.01
 bloom.strength=tez?.35:.55;bloom.threshold=tez?1.6:1.2;
 sunV.copy(sunDir).multiplyScalar(200).add(cam.position).project(cam);U.sunp.value.set(sunV.x*.5+.5,sunV.y*.5+.5);
 U.ray.value=tez?0:smooth(.3,.85,sunDir.dot(cam.getWorldDirection(camF)))*(1-.85*k);U.wet.value=k;U.tm.value=performance.now()/1000%600}
+/* online: room code (PeerJS); host sabki position aage bhejta hai */
+const PRE='pahadi4x4-adi-',mates=new Map();let peer=null,conns=[],myName='',netMsg='',isHost=false,joined=false,room='';
+const loadPeer=()=>window.Peer?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+function mateJeep(id,name){const g=new THREE.Group(),p=std([0x1e6fd9,0x23a455,0xe0b020,0x9b45c9][[...id].reduce((a,c)=>a+c.charCodeAt(0),0)%4],.4,.3),k=std(0x15171a,.8);
+const box=(w,h,d,m,py,pz)=>{const o=new THREE.Mesh(new RoundedBoxGeometry(w,h,d,2,.02),m);o.position.set(0,py,pz);o.castShadow=true;g.add(o)};
+box(1.8,.6,3.4,p,.25,0);box(1.7,.75,1.7,p,.9,-.5);box(1.5,.45,.06,k,1,.37);
+const wg=new THREE.CylinderGeometry(.48,.48,.36,14).rotateZ(Math.PI/2);for(const a of[-.98,.98])for(const b of[-1.15,1.15]){const w=new THREE.Mesh(wg,k);w.position.set(a,-.14,b);g.add(w)}
+const c=document.createElement('canvas');c.width=256;c.height=64;const q=c.getContext('2d');q.font='bold 34px system-ui';q.textAlign='center';q.lineWidth=6;q.strokeText(name,128,44);q.fillStyle='#fff';q.fillText(name,128,44);
+const t=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false}));t.scale.set(4,1,1);t.position.y=2.6;g.add(t);scene.add(g);return g}
+function netApply(d){if(!peer||!d||typeof d.id!=='string'||d.id===peer.id||![d.x,d.y,d.z,d.h].every(Number.isFinite))return;
+let m=mates.get(d.id);if(!m){if(mates.size>=3)return;const name=String(d.n||'Dost').slice(0,12);m={name,g:mateJeep(d.id,name)};m.g.position.set(d.x,d.y,d.z);mates.set(d.id,m)}
+m.d=d;m.seen=performance.now();
+if(!isHost&&!joined&&d.id===PRE+room){joined=true;if(!walk){x=d.x+5;z=d.z;y=H(x,z)+.62;v=vy=0}}}
+function netLeave(msg=''){if(peer)peer.destroy();peer=null;conns=[];joined=false;for(const m of mates.values())scene.remove(m.g);mates.clear();netMsg=msg}
+function wire(c){c.on('open',()=>{conns.push(c);netMsg=(isHost?'Room code: ':'Room: ')+room});
+c.on('data',d=>{if(!d)return;if(isHost)d.id=c.peer;netApply(d);if(isHost)for(const o of conns)if(o!==c&&o.open)o.send(d)});
+c.on('close',()=>{conns=conns.filter(o=>o!==c);if(!isHost&&peer)netLeave('Host se connection toot gaya')})}
+$('mp').onclick=async()=>{if(peer){if(confirm('Online band karna hai?'))netLeave();return}
+let saved='';try{saved=localStorage.getItem('pahadName')||''}catch(e){}
+const n=prompt('Apna naam likho',saved);if(n===null)return;myName=n.trim().slice(0,12)||'Dost';try{localStorage.setItem('pahadName',myName)}catch(e){}
+const code=prompt('Dost ka room code likho. Naya room banane ke liye khali chhodo.','');if(code===null)return;
+isHost=!code.trim();room=isHost?String(1000+Math.floor(Math.random()*9000)):code.trim();netMsg='Jud raha hai…';
+try{await loadPeer()}catch(e){netMsg='Internet nahi mila';return}
+if(peer)return;const me=peer=isHost?new window.Peer(PRE+room):new window.Peer();
+me.on('error',e=>{if(me===peer&&(!conns.length||e.type==='peer-unavailable'&&!isHost))netLeave(e.type==='peer-unavailable'?'Room nahi mila, code check karo':'Connection fail, dobara try karo')});
+me.on('open',()=>{if(isHost)netMsg='Room code: '+room;else wire(me.connect(PRE+room))});
+if(isHost)me.on('connection',c=>{if(conns.length>=3)c.on('open',()=>c.close());else wire(c)});
+setTimeout(()=>{if(peer===me&&!isHost&&!conns.length)netLeave('Nahi jud paya, doosra network try karo')},15000)};
+setInterval(()=>{if(!peer||!conns.length)return;const d={id:peer.id,n:myName,x,y,z,h:head};for(const c of conns)if(c.open)c.send(d)},100);
+function netStep(dt){let t=netMsg;const now=performance.now(),k=min(1,dt*10);
+for(const[id,m]of mates){if(now-m.seen>6000){scene.remove(m.g);mates.delete(id);continue}const d=m.d,g=m.g,a=d.h-g.rotation.y;
+g.position.x+=(d.x-g.position.x)*k;g.position.y+=(d.y-g.position.y)*k;g.position.z+=(d.z-g.position.z)*k;g.rotation.y+=Math.atan2(sin(a),cos(a))*k;t+=`\n${m.name}: ${Math.round(hypot(d.x-x,d.z-z))} m`}
+$('net').textContent=t}
 R.setAnimationLoop(t=>{if(t<due-2)return;due=max(due+1000/60,t);const raw=max(0,(t-last)/1000),dt=min(.1,raw);last=t;
 const n=Math.ceil(dt/.012)||1;for(let i=0;i<n;i++)step(dt/n);view(dt);forest();
 for(const p of parts)if(p.life>0){p.life-=dt*1.3;p.v.y-=p.g*dt;p.s.position.addScaledVector(p.v,dt);p.s.scale.setScalar(p.size*(1.6-p.life));p.s.material.opacity=max(0,p.life*.55);if(p.life<=0)p.s.visible=false}
 for(const m of mist){const q=m.position;q.x+=dt*.6;if(q.x-x>80)q.x-=160;if(x-q.x>80)q.x+=160;if(q.z-z>80)q.z-=160;if(z-q.z>80)q.z+=160;q.y=base(q.x,q.z)+m.userData.h;m.material.opacity=.16*smooth(8,25,q.distanceTo(cam.position))}
 stream(x,z);work(2.5);lod();pickWater();gem.rotation.y+=dt*2;
 wind.value+=dt;skyM.uniforms.t.value+=dt;
-mark();splash(dt);dust(dt);grime(dt);wheelStep(dt);minimap(dt);walkStep(dt);stageG.forEach((g,i)=>{g.rotation.y+=dt*(i?-.35:.35);g.visible=showD(cam.position.x,cam.position.z)<32});pour(dt);weather(dt);sound();if(water.visible)water.material.uniforms.time.value+=dt*.5;if(!cullOff)cull();
+mark();splash(dt);dust(dt);grime(dt);wheelStep(dt);minimap(dt);walkStep(dt);stageG.forEach((g,i)=>{g.rotation.y+=dt*(i?-.35:.35);g.visible=showD(cam.position.x,cam.position.z)<32});pour(dt);weather(dt);netStep(dt);sound();if(water.visible)water.material.uniforms.time.value+=dt*.5;if(!cullOff)cull();
 const rel=Math.atan2(tx-x,tz-z)-head,arrow=['⬆️','↖️','⬅️','↙️','⬇️','↘️','➡️','↗️'][(Math.round(rel/(Math.PI/4))%8+8)%8];
 hudT+=dt;if(hudT>.15&&!(hudT=0))$('hud').textContent=`${fps} FPS · ${Math.round(abs(v)*3.6)} km/h\n💎 ${found}  (best ${best})\n${arrow} ${Math.round(hypot(tx-x,tz-z))} m`;
 tick++;R.shadowMap.needsUpdate=!tez||tick%3===0;comp.render();
